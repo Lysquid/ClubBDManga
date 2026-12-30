@@ -32,6 +32,7 @@ class BookAdmin(admin.ModelAdmin):
     def date_added_short(self, obj):
         return obj.date_added.date()
     date_added_short.short_description = "date d'ajout"
+    date_added_short.admin_order_field = "date_added"    # enables sorting
 
     def save_model(self, request, obj, _, change):
         if not change:
